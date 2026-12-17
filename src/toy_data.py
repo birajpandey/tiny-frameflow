@@ -5,7 +5,7 @@ CA_CA_DIST = 3.8  # angstroms
 
 def generate_toy_chain(batch_size: int, chain_length: int) -> torch.Tensor:
     """
-    Generates a #D coordinates of a toy protein chain sequence with 3.8 angstrom
+    Generates a 3D coordinates of a toy protein chain sequence with 3.8 angstrom
     spacing. The first point sits at the origin.
 
     Returns:
