@@ -3,7 +3,13 @@ import torch
 CA_CA_DIST = 3.8 #angstroms
 
 
-def generate_toy_chain(batch_size, chain_length):
+def generate_toy_chain(batch_size:int, chain_length:int) -> torch.Tensor:
+    ''' 
+    Generates a toy protein chain sequence with 3.8 angstrom spacing
+
+    Returns:
+        pos: torch.Tensor of size (batch_size, chain_length, 3)
+    '''
     steps = torch.randn(size=(batch_size, chain_length - 1, 3))
     steps = steps / steps.norm(dim=-1, keepdim=True) * CA_CA_DIST
     steps = torch.cat((torch.zeros(size=(batch_size, 1, 3)), steps), dim=1)
