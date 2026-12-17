@@ -1,17 +1,15 @@
 import torch
 
-ATOM_DIST = 3.8 #angstroms
+CA_CA_DIST = 3.8 #angstroms
 
 
 def generate_toy_chain(batch_size, chain_length):
-    B = batch_size
-    N = chain_length
-    steps = torch.randn(size=(B, N - 1, 3))
-    steps = steps / steps.norm(dim=-1, keepdim=True) * ATOM_DIST
-    steps = torch.cat((torch.zeros(size=(B, 1, 3)), steps), dim=1)
+    steps = torch.randn(size=(batch_size, chain_length - 1, 3))
+    steps = steps / steps.norm(dim=-1, keepdim=True) * CA_CA_DIST
+    steps = torch.cat((torch.zeros(size=(batch_size, 1, 3)), steps), dim=1)
 
     pos = torch.cumsum(steps, dim=1)
-    assert pos.shape == (B, N, 3)
+    assert pos.shape == (batch_size, chain_length, 3)
 
     return pos
 
