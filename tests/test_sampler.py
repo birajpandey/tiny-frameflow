@@ -1,8 +1,8 @@
 import pytest
 import torch
 import torch.nn as nn
-from src.model import MLPFlowModel
-from src.sampler import euler_sampler
+from frameflow.model import MLPFlowModel
+from frameflow.sampler import euler_sampler
 
 
 @pytest.fixture()

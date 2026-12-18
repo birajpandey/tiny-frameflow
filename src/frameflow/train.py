@@ -2,7 +2,7 @@ import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
 from torch.optim import Optimizer
-from src.loss import fm_loss
+from frameflow.loss import fm_loss
 
 
 def train_loop(

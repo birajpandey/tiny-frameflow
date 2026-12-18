@@ -1,6 +1,6 @@
 import pytest
 import torch
-from src.model import MLPFlowModel
+from frameflow.model import MLPFlowModel
 
 
 @pytest.fixture

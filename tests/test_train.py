@@ -1,10 +1,11 @@
 import numpy as np
 import torch
 import pytest
-from src.model import MLPFlowModel
 from torch.utils.data import TensorDataset, DataLoader
-from src.toy_data import generate_toy_chain
-from src.train import train_loop
+
+from frameflow.model import MLPFlowModel
+from frameflow.toy_data import generate_toy_chain
+from frameflow.train import train_loop
 
 
 @pytest.fixture()

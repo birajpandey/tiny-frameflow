@@ -1,5 +1,5 @@
 import torch
-from src.toy_data import generate_toy_chain, CA_CA_DIST
+from frameflow.toy_data import generate_toy_chain, CA_CA_DIST
 
 
 def test_ca_distance():

@@ -2,7 +2,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from src.interpolant import interpolant
+from frameflow.interpolant import interpolant
 
 
 def fm_loss(model: nn.Module, x1: torch.Tensor) -> torch.Tensor:

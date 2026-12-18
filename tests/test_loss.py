@@ -1,8 +1,8 @@
 import pytest
 import torch
 
-from src.model import MLPFlowModel
-from src.loss import fm_loss
+from frameflow.model import MLPFlowModel
+from frameflow.loss import fm_loss
 
 
 @pytest.fixture
