@@ -20,7 +20,6 @@ def test_fm_loss_shape(inputs):
     x1, model = inputs
     model.eval()
     loss = fm_loss(model, x1)
-    print(loss)
     assert loss.shape == ()
     assert torch.isfinite(loss)
 
@@ -28,6 +27,8 @@ def test_fm_loss_shape(inputs):
 def test_fm_loss_decreases(inputs):
     x1, model = inputs
     optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
+
+    torch.seed(10)
     start = fm_loss(model, x1).item()
 
     for _ in range(100):
@@ -38,5 +39,6 @@ def test_fm_loss_decreases(inputs):
         loss.backward()
         optimizer.step()
 
+    torch.seed(10)
     end = fm_loss(model, x1).item()
     assert end < start
