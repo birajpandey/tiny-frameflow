@@ -1,6 +1,6 @@
 import pytest
 import torch
-from src.interpolant import interpolant
+from frameflow.interpolant import interpolant
 
 
 @pytest.fixture
