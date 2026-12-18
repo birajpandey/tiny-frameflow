@@ -1,7 +1,7 @@
-#%%
+# %%
 import numpy as np
 import matplotlib.pyplot as plt
-import torch 
+import torch
 from torch.utils.data import TensorDataset, DataLoader
 from torch.optim import Adam
 
@@ -10,7 +10,7 @@ from frameflow.model import MLPFlowModel
 from frameflow.train import train_loop
 from frameflow.sampler import euler_sampler
 
-device = 'cuda' if torch.cuda.is_available() else 'cpu'
+device = "cuda" if torch.cuda.is_available() else "cpu"
 
 # data
 n_train, chain_length = 10000, 4
@@ -32,24 +32,24 @@ loss = train_loop(model, train_loader, optimizer, n_epochs, verbose)
 
 fig = plt.figure()
 plt.plot(np.arange(n_epochs), loss)
-plt.title('Loss')
+plt.title("Loss")
 
-#%%
-# generate samples 
+# %%
+# generate samples
 n_samples = 1000
 n_steps = 100
-samples = euler_sampler(model, 
-                        chain_length,
-                        n_samples,
-                        n_steps)
+samples = euler_sampler(model, chain_length, n_samples, n_steps)
 
 
 # check distsance
 pred = (samples[:, :-1, :] - samples[:, 1:, :]).norm(dim=-1)
-assert pred.shape == (n_samples, chain_length - 1), f"{pred.shape} != ({n_samples}, {chain_length - 1})"
+assert pred.shape == (
+    n_samples,
+    chain_length - 1,
+), f"{pred.shape} != ({n_samples}, {chain_length - 1})"
 print(f"Samples Mean: {pred.mean()}, Std: {pred.std()}")
 
-# 
+#
 true = (X[:, :-1, :] - X[:, 1:, :]).norm(dim=-1)
 print(f"Train Mean: {true.mean()}, Std: {true.std()}")
 # %%
