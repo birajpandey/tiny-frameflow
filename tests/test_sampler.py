@@ -33,13 +33,12 @@ class OnesModel(nn.Module):
         return torch.ones_like(x)
 
 
-
-def test_sampler_constant_velocity(inputs):
+def test_sampler_constant_velocity():
     model = OnesModel()
     n_samples, dim, n_steps = 8, 2, 10
 
     torch.manual_seed(0)
-    noise = torch.randn(n_samples, dim)
+    noise = torch.randn(n_samples, dim, 3)
 
     torch.manual_seed(0) # rewind
     out = euler_sampler(model, dim, n_samples, n_steps)
@@ -47,7 +46,27 @@ def test_sampler_constant_velocity(inputs):
     assert torch.allclose(out, noise + 1.0, atol=1e-5)
 
 
-    
+class OnesTModel(nn.Module):
+    def __init__(self):
+        super().__init__()
+        # throwaway parameter so the sampler can read the device
+        self.dummy = nn.Parameter(torch.zeros(1))
+
+    def forward(self, x, t):
+        t = t.view(-1, 1, 1)
+        return torch.ones_like(x) * t
+
+
+def test_sampler_time_steps():
+    model = OnesTModel()
+    n_samples, dim, n_steps = 8, 2, 10
+
+    torch.manual_seed(0)    
+    noise = torch.randn(n_samples, dim, 3)
+
+    torch.manual_seed(0)
+    out = euler_sampler(model, dim, n_samples, n_steps)
+    assert torch.allclose(out, noise + 0.45, atol=1e-5)
 
 
 
