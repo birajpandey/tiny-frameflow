@@ -1,4 +1,4 @@
-import pytest 
+import pytest
 import torch
 
 from src.model import MLPFlowModel
@@ -30,7 +30,7 @@ def test_fm_loss_decreases(inputs):
     optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
     start = fm_loss(model, x1).item()
 
-    for _ in range(100):  
+    for _ in range(100):
         loss = fm_loss(model, x1)
 
         # backpropagate
@@ -40,12 +40,3 @@ def test_fm_loss_decreases(inputs):
 
     end = fm_loss(model, x1).item()
     assert end < start
-
-
-
-
-    
-
-
-
-

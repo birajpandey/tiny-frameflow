@@ -5,9 +5,8 @@ import torch.nn.functional as F
 from src.interpolant import interpolant
 
 
-
-def fm_loss(model: nn.Module, x1:torch.Tensor) -> torch.Tensor:
-    """ 
+def fm_loss(model: nn.Module, x1: torch.Tensor) -> torch.Tensor:
+    """
     Flow Matching loss between predicted velocity and target velocity
 
     Args:
@@ -18,8 +17,7 @@ def fm_loss(model: nn.Module, x1:torch.Tensor) -> torch.Tensor:
         loss: Flow matching loss torch.Tensor(dtype=torch.float32)
     """
     x0 = torch.randn_like(x1)
-    t = torch.rand(size=(x1.shape[0], ), device=x1.device)
-    xt, _ = interpolant(x0, x1, t)
-    pred_vel = model(xt, t)
-    true_vel = x1 - x0
-    return F.mse_loss(true_vel, pred_vel)
+    t = torch.rand(size=(x1.shape[0],), device=x1.device)
+    xt, target = interpolant(x0, x1, t)
+    pred = model(xt, t)
+    return F.mse_loss(pred, target)
