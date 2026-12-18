@@ -4,11 +4,18 @@ from torch.utils.data import DataLoader
 from torch.optim import Optimizer
 from src.loss import fm_loss
 
-def train_loop(model: nn.Module, dataloader: DataLoader, optimizer: Optimizer, n_epochs: int, verbose: bool=False) -> list[float]:
+
+def train_loop(
+    model: nn.Module,
+    dataloader: DataLoader,
+    optimizer: Optimizer,
+    n_epochs: int,
+    verbose: bool = False,
+) -> list[float]:
     """
     Training loop for flow matching loss
 
-    Args: 
+    Args:
         model: Flow model, nn.Module
         dataloader: training dataloader
         optimizer: optimizer
@@ -39,7 +46,7 @@ def train_loop(model: nn.Module, dataloader: DataLoader, optimizer: Optimizer, n
 
         epoch_loss /= num_dataset
         if verbose:
-            print(f"Epoch {epoch}, Loss: {epoch_loss:0.4f}")        
-        epoch_loss_list.append(epoch_loss)      
+            print(f"Epoch {epoch}, Loss: {epoch_loss:0.4f}")
+        epoch_loss_list.append(epoch_loss)
 
     return epoch_loss_list
