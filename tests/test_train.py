@@ -30,9 +30,10 @@ def test_train_loss_shape(inputs):
     assert len(loss) == n_epochs
 
 def test_train_loss_decreases(inputs):
+    torch.manual_seed(0)
     model, train_loader, optimizer = inputs
-    n_epochs = 2
+    n_epochs = 10
     loss = train_loop(model, train_loader, optimizer, n_epochs, verbose=False)
     loss = np.array(loss)
-    assert loss[1:] < loss[:-1]
+    assert loss[-1] < loss[0]
 

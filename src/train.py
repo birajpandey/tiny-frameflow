@@ -36,12 +36,10 @@ def train_loop(model: nn.Module, dataloader: DataLoader, optimizer: Optimizer, n
 
             iter_loss = loss.detach().cpu().item()
             epoch_loss += iter_loss * len(X_batch)
-            
-            if verbose:
-                print(f"Iter {i}, Loss: {iter_loss:0.4f}")
 
         epoch_loss /= num_dataset
-        print(f"Epoch {epoch}, Loss: {epoch_loss:0.4f}")        
+        if verbose:
+            print(f"Epoch {epoch}, Loss: {epoch_loss:0.4f}")        
         epoch_loss_list.append(epoch_loss)      
 
     return epoch_loss_list

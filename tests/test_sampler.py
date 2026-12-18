@@ -13,11 +13,42 @@ def inputs():
 
 
 def test_sampler_shape(inputs):
+    torch.manual_seed(10)
     model, chain_length = inputs
     n_steps = 10
     N = 100
 
     samples = euler_sampler(model, chain_length, N, n_steps)
     assert samples.shape == (N, chain_length, 3)
+
+
+
+class OnesModel(nn.Module):
+    def __init__(self):
+        super().__init__()
+        # throwaway parameter so the sampler can read the device
+        self.dummy = nn.Parameter(torch.zeros(1))
+
+    def forward(self, x, t):
+        return torch.ones_like(x)
+
+
+
+def test_sampler_constant_velocity(inputs):
+    model = OnesModel()
+    n_samples, dim, n_steps = 8, 2, 10
+
+    torch.manual_seed(0)
+    noise = torch.randn(n_samples, dim)
+
+    torch.manual_seed(0) # rewind
+    out = euler_sampler(model, dim, n_samples, n_steps)
+
+    assert torch.allclose(out, noise + 1.0, atol=1e-5)
+
+
+    
+
+
 
 
