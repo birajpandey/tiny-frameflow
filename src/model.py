@@ -6,6 +6,7 @@ class MLPFlowModel(nn.Module):
     """
     MLP based flow model.
     """
+
     def __init__(self, chain_length: int, hidden_dim: int):
         super().__init__()
         input_dim = chain_length * 3
