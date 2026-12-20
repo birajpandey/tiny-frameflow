@@ -26,7 +26,7 @@ def exp_map(w: torch.Tensor) -> torch.Tensor:
                      vz, zeros, -vx, 
                      -vy, vx, zeros], dim=-1).view(B, 3, 3)
 
-    Identity = torch.eye(3, device=w.device).expand(B, 3, 3)
+    Identity = torch.eye(3, device=w.device, dtype=torch.float32).expand(B, 3, 3)
     R = Identity + torch.sin(theta) * K + (1 - torch.cos(theta)) * (K @ K)
     assert R.shape == (B, 3, 3)
     return R
