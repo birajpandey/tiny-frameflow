@@ -90,12 +90,7 @@ def test_rotation_interpolant_midpoint(rotations):
     Rt, vt = rotation_interpolant(R0, R1, t)
     identity = torch.eye(3).expand(4, 3, 3)
     torch.testing.assert_close(Rt @ Rt.transpose(-1, -2), identity)
-    torch.testing.assert_close(
-        det(Rt),
-        torch.ones(
-            4,
-        ),
-    )
+    torch.testing.assert_close(det(Rt), torch.ones(4))
 
     # test valid geodesic
     torch.testing.assert_close(
