@@ -33,23 +33,25 @@ def rotation_interpolant(
     R0: torch.Tensor, R1: torch.Tensor, t: torch.Tensor
 ) -> tuple[torch.Tensor, torch.Tensor]:
     """
-    Returns the geodesic interpolant for rotation matrices.
-    Rt = R0 @ exp(t * log(R0.T @ R1))
-    vt = log(R0.T @ R1)
+    Given two rotation matrices, returns the position and velocity for their geodesic interpolant at time t. The velocity vt is an axis-angle vector and remains constant for all t.
 
+    Rt = R0 @ exp(t * log(R0ᵀ @ R1))
+    vt = log(R0ᵀ @ R1) 
 
     Args:
-        R0: torch.Tensor(B, 3, 3)
-        R1: torch.Tensor(B, 3, 3)
-        t: torch.Tensor(B,)
+        R0: torch.Tensor(batch_size, 3, 3)
+        R1: torch.Tensor(batch_size, 3, 3)
+        t: torch.Tensor(batch_size,)
 
     Returns:
-        Rt: torch.Tensor(B, 3, 3)
-        vt: torch.Tensor(B, 3)
+        position: torch.Tensor(batch_size, 3, 3)
+        velocity:  torch.Tensor(batch_size, 3)
     """
+    assert R0.shape == R1.shape
     assert R0.shape[-2:] == (3, 3)
     assert R1.shape[-2:] == (3, 3)
     assert t.shape == (R0.shape[0],)
+    
     vt = log_map(R0.transpose(-1, -2) @ R1)
     t = t.reshape(-1, 1)
     Rt = R0 @ exp_map(t * vt)
@@ -57,4 +59,4 @@ def rotation_interpolant(
     assert Rt.shape == R0.shape
     assert vt.shape == (R0.shape[0], 3)
 
-    return Rt, vt
+    return (Rt, vt)
