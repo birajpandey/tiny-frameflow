@@ -1,4 +1,4 @@
-import pytest 
+import pytest
 import torch
 from torch.linalg import det
 from scipy.spatial.transform import Rotation as Rot
@@ -16,6 +16,7 @@ def w():
 @pytest.fixture()
 def w_zero():
     return torch.zeros((4, 3))
+
 
 @pytest.fixture()
 def identity():
@@ -58,5 +59,7 @@ def test_sample_R(R):
 
 def test_sample_R_valid_rotations(identity):
     rot = sample_R(4, seed=10)
-    torch.testing.assert_close(rot @ rot.transpose(-1, -2), identity, atol=1e-4, rtol=1e-4)
+    torch.testing.assert_close(
+        rot @ rot.transpose(-1, -2), identity, atol=1e-4, rtol=1e-4
+    )
     torch.testing.assert_close(det(rot), torch.ones(4), atol=1e-4, rtol=1e-4)
