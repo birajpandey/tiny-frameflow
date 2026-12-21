@@ -1,4 +1,4 @@
-import torch 
+import torch
 
 
 def exp_map(w: torch.Tensor) -> torch.Tensor:
@@ -22,9 +22,9 @@ def exp_map(w: torch.Tensor) -> torch.Tensor:
     # construct K
     vx, vy, vz = v[:, 0], v[:, 1], v[:, 2]
     zeros = torch.zeros_like(vx)
-    K = torch.stack([zeros, -vz, vy, 
-                     vz, zeros, -vx, 
-                     -vy, vx, zeros], dim=-1).view(B, 3, 3)
+    K = torch.stack([zeros, -vz, vy, vz, zeros, -vx, -vy, vx, zeros], dim=-1).view(
+        B, 3, 3
+    )
 
     Identity = torch.eye(3, device=w.device, dtype=torch.float32).expand(B, 3, 3)
     R = Identity + torch.sin(theta) * K + (1 - torch.cos(theta)) * (K @ K)
@@ -40,7 +40,7 @@ def log_map(R: torch.Tensor) -> torch.Tensor:
 
     Returns:
         w: torch.Tensor(B, 3)
-    
+
     """
     assert R.shape[-2:] == (3, 3)
 
@@ -52,7 +52,7 @@ def log_map(R: torch.Tensor) -> torch.Tensor:
     vx = K[:, 2, 1]
     vy = K[:, 0, 2]
     vz = K[:, 1, 0]
-    v = torch.stack([vx, vy, vz], dim=-1) 
+    v = torch.stack([vx, vy, vz], dim=-1)
 
     # Rescale unit axis by the angle
     w = v * theta.squeeze(-2)
@@ -60,11 +60,10 @@ def log_map(R: torch.Tensor) -> torch.Tensor:
     return w
 
 
-
 def sample_R(n_points: int, seed: int = None) -> torch.Tensor:
     """
     Args:
-        n_points: number of points 
+        n_points: number of points
 
     Returns:
         R: torch.Tensor((n_points, 3, 3))
@@ -75,12 +74,22 @@ def sample_R(n_points: int, seed: int = None) -> torch.Tensor:
     quat = torch.randn((n_points, 4))
     quat /= quat.norm(dim=1, keepdim=True)
 
-    x, y, z, w = quat.unbind(-1) 
+    x, y, z, w = quat.unbind(-1)
 
-    R = torch.stack([1 - 2 * (y ** 2 + z ** 2), 2 * (x * y - w * z), 2 * (x * z + w * y),
-                     2 * (x * y + w * z), 1 - 2 * (x ** 2 + z ** 2), 2 * (y * z - w * x),
-                     2 * (x* z - w * y), 2 * (y * z + w * x), 1 - 2 * (x ** 2 + y ** 2)], 
-                     dim=-1).reshape(n_points, 3, 3)
+    R = torch.stack(
+        [
+            1 - 2 * (y**2 + z**2),
+            2 * (x * y - w * z),
+            2 * (x * z + w * y),
+            2 * (x * y + w * z),
+            1 - 2 * (x**2 + z**2),
+            2 * (y * z - w * x),
+            2 * (x * z - w * y),
+            2 * (y * z + w * x),
+            1 - 2 * (x**2 + y**2),
+        ],
+        dim=-1,
+    ).reshape(n_points, 3, 3)
 
     assert R.shape == (n_points, 3, 3)
     return R
