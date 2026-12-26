@@ -17,6 +17,25 @@ def test_sinusoidal_embedding_zero():
     torch.testing.assert_close(predicted, true)
 
 
+def test_sinusoidal_embedding_ones():
+    t = torch.ones((1,))
+    dim = 4
+    predicted = timestep_embedding(t, dim)
+    true = torch.tensor(
+        [0.841471, 0.540302, 0.010000, 0.999950], dtype=torch.float32
+    ).reshape(1, -1)
+    torch.testing.assert_close(predicted, true, atol=1e-4, rtol=1e-4)
+
+
+def test_sinusoidal_embedding_diff_t_same_dim():
+    t1 = torch.ones((1,))
+    t2 = torch.ones((1,)) * 0.1
+    dim = 6
+    e1 = timestep_embedding(t1, dim)
+    e2 = timestep_embedding(t2, dim)
+    assert not torch.allclose(e1, e2, atol=1e-4, rtol=1e-4)
+
+
 def test_NodeEmbedder_shape():
     torch.manual_seed(0)
     batch_size, n_res = 4, 20

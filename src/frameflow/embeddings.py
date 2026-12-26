@@ -16,7 +16,9 @@ def timestep_embedding(t: torch.Tensor, dim: int) -> torch.Tensor:
         e: torch.tensor(batch_size, dim)
 
     """
+    assert dim % 2 == 0
     assert isinstance(dim, int)
+    batch_size = len(t)
     t = t.reshape(-1, 1)
 
     i = torch.arange(int(dim / 2), dtype=torch.float32, device=t.device).expand(
@@ -28,7 +30,7 @@ def timestep_embedding(t: torch.Tensor, dim: int) -> torch.Tensor:
     e = torch.empty((t.shape[0], dim), dtype=torch.float32, device=t.device)
     e[:, 0::2] = torch.sin(angles)
     e[:, 1::2] = torch.cos(angles)
-    assert e.shape == (t.shape[0], dim)
+    assert e.shape == (batch_size, dim)
     return e
 
 
@@ -54,7 +56,8 @@ class NodeEmbedder(nn.Module):
             embedding: torch.Tensor (batch_size, n_res, d_model)
 
         """
-        assert res_idx.shape[1] <= self.max_chain_length
+        assert res_idx.max() <= self.max_chain_length
+        assert res_idx.min() >= 0
         assert res_idx.shape[0] == t.shape[0]
         assert res_idx.dtype == torch.long
 
