@@ -63,3 +63,22 @@ def test_NodeEmbedder_unequal_diff_residue():
     torch.testing.assert_close(e1[:, -1], e2[:, -1], atol=1e-4, rtol=1e-4)
     assert not torch.allclose(e1[:, 4], e2[:, 4], atol=1e-4, rtol=1e-4)
     assert not torch.allclose(e1[:, 5], e2[:, 5], atol=1e-4, rtol=1e-4)
+
+
+def test_NodeEmbedder_t_dependence():
+    torch.manual_seed(0)
+    batch_size = 1
+    max_chain_length, d_model = 20, 6
+    res_idx = torch.tensor([0, 1, 2, 3, 4], dtype=torch.long).reshape(1, -1)
+    t1 = torch.ones((batch_size,)) * 0.9
+    t2 = torch.ones((batch_size,)) * 0.1
+
+    embedder = NodeEmbedder(d_model, max_chain_length)
+    e1 = embedder(res_idx, t1)
+    e2 = embedder(res_idx, t2)
+    assert not torch.allclose(e1, e2, atol=1e-4, rtol=1e-4)
+
+    diff = e1 - e2
+    torch.testing.assert_close(
+        diff[:, :1, :].expand_as(diff[:, 1:, :]), diff[:, 1:, :], atol=1e-4, rtol=1e-4
+    )
