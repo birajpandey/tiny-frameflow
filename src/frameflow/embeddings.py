@@ -61,7 +61,7 @@ class NodeEmbedder(nn.Module):
 
         batch_size, n_res = res_idx.shape
 
-        t_embedding = timestep_embedding(t, self.d_model).unsqueeze(1)            
+        t_embedding = timestep_embedding(t, self.d_model).unsqueeze(1)
         pos_embedding = self.embedding(res_idx)
         e = t_embedding + pos_embedding
         assert e.shape == (batch_size, n_res, self.d_model)
