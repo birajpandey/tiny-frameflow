@@ -21,9 +21,7 @@ def timestep_embedding(t: torch.Tensor, dim: int) -> torch.Tensor:
     batch_size = len(t)
     t = t.reshape(-1, 1)
 
-    i = torch.arange(int(dim / 2), dtype=torch.float32, device=t.device).expand(
-        t.shape[0], -1
-    )
+    i = torch.arange(dim // 2, dtype=torch.float32, device=t.device)
     freqs = 1 / 1e4 ** (2 * i / dim)
     angles = t * freqs
 
@@ -63,9 +61,7 @@ class NodeEmbedder(nn.Module):
 
         batch_size, n_res = res_idx.shape
 
-        t_embedding = timestep_embedding(t, self.d_model).reshape(
-            batch_size, 1, self.d_model
-        )
+        t_embedding = timestep_embedding(t, self.d_model).unsqueeze(1)            
         pos_embedding = self.embedding(res_idx)
         e = t_embedding + pos_embedding
         assert e.shape == (batch_size, n_res, self.d_model)
